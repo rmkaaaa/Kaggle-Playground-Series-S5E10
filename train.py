@@ -51,3 +51,7 @@ def encode(x, other):
         for frame in (x, other):
             frame[col] = pd.Categorical(frame[col], categories=levels).codes
     return x, other
+
+
+def enrich(x):
+    return x.assign(bend_speed=x.curvature*x.speed_limit**2, wet_dark=(x.weather=="rainy") & (x.lighting!="daylight"))
