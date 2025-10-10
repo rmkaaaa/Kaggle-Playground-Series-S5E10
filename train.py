@@ -55,3 +55,9 @@ def encode(x, other):
 
 def enrich(x):
     return x.assign(bend_speed=x.curvature*x.speed_limit**2, wet_dark=(x.weather=="rainy") & (x.lighting!="daylight"))
+
+
+def reference():
+    if METRIC == "rmse":
+        return DummyRegressor()
+    return DummyClassifier(strategy="prior")
