@@ -6,4 +6,6 @@ Estimate `accident_risk` from [Kaggle Playground S5E10](https://www.kaggle.com/c
 
 A fixed 20% split (seed 42) is shared by all candidates. Classification splits preserve label proportions. Category codes use training levels only. The winning model is refit on all training rows. Model selection uses this same holdout, so the estimates may be optimistic.
 
+The extended model adds `bend_speed=x.curvature*x.speed_limit**2, wet_dark=(x.weather=="rainy") & (x.lighting!="daylight")` to the original predictors.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
