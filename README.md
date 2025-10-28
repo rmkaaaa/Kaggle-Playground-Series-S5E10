@@ -8,4 +8,11 @@ A fixed 20% split (seed 42) is shared by all candidates. Classification splits p
 
 The extended model adds `bend_speed=x.curvature*x.speed_limit**2, wet_dark=(x.weather=="rainy") & (x.lighting!="daylight")` to the original predictors.
 
+| Model | RMSE |
+|---|---:|
+| constant | 0.1661731 |
+| tree | 0.0641298 |
+| boost | 0.0565566 |
+| extended | 0.0566982 |
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
