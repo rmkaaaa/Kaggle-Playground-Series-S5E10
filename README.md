@@ -15,4 +15,6 @@ The extended model adds `bend_speed=x.curvature*x.speed_limit**2, wet_dark=(x.we
 | boost | 0.0565566 |
 | extended | 0.0566982 |
 
+Risk estimates are clipped to [0, 1]. Check that reported accidents are available at prediction time before reuse.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
