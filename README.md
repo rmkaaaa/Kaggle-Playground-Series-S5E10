@@ -14,6 +14,7 @@ The extended model adds `bend_speed=x.curvature*x.speed_limit**2, wet_dark=(x.we
 | tree | 0.0641298 |
 | boost | 0.0565566 |
 | extended | 0.0566982 |
+| Ridge + four residual boosters | **0.0561359** |
 
 Risk estimates are clipped to [0, 1]. Check that reported accidents are available at prediction time before reuse.
 
@@ -25,6 +26,7 @@ Place the CSV files listed in inputs.sha256 under `data/`. From the repository r
 python -m pip install -r requirements.txt
 shasum -a 256 -c inputs.sha256
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python refine.py
 python -m unittest
 ```
 

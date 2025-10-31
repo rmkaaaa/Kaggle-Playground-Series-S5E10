@@ -59,3 +59,7 @@ class Checks(unittest.TestCase):
         a, _, b = t.split_target(x.copy(), t.read("test"))
         self.assertFalse({"id", t.TARGET}.intersection(a.columns))
         self.assertTrue(t.enrich(a).columns.equals(t.enrich(b).columns))
+
+    def test_refined_score(self):
+        result = pd.read_csv("refined.csv",index_col=0).rmse
+        self.assertLess(result["deep"],s.iloc[:,0].min())
